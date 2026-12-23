@@ -28,7 +28,7 @@ const page = async () => {
     <>
       <Banner
         title="Blogs"
-        description="Beershiva - Chaukhutiya"
+        description="Beershiva - Chaukhutia"
         source="/assets/image/aboutImage.jpg"
       />
 

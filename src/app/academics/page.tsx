@@ -11,7 +11,7 @@ const page = () => {
     <>
       <Banner
         title="Academics"
-        description="Beershiva - Chaukhutiya"
+        description="Beershiva - Chaukhutia"
         source="/assets/image/C C.jpg"
       />
            <ToppersResult />

@@ -36,8 +36,7 @@ const AccountDetails = () => {
     <section className="bg-white py-14 sm:py-16 lg:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Heading3 title="Account Details" />
-        <div className="mt-10 space-y-6">
-          <AccountTable />
+        <div className="mt-10">
           <AccountTable />
         </div>
       </div>

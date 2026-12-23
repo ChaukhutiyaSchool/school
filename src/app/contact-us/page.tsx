@@ -9,7 +9,7 @@ const page = () => {
       <Banner
         source="/assets/image/aboutImage.jpg"
         title="Contact Us"
-        description="Beershiva - Chaukhutiya"
+        description="Beershiva - Chaukhutia"
       />
       <ContactUsCard />
       <div
@@ -18,16 +18,14 @@ const page = () => {
         }}
       >
         <iframe
+          title="Beershiva Public School Chaukhutia location map"
           width="100%"
           height="400"
-          frameborder="0"
-          scrolling="no"
-          marginheight="0"
-          marginwidth="0"
-          src="https://maps.google.com/maps?width=100%25&amp;height=400&amp;hl=en&amp;q=6GMJ+RM8,%20Civil%20Lines,%20National%20Highway%2087,%20Haldwani,%20Uttarakhand%20263139+(School%20Map)&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-        >
-          <a href="https://www.gps.ie/">gps vehicle tracker</a>
-        </iframe>
+          style={{ border: 0 }}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?width=100%25&amp;height=400&amp;hl=en&amp;q=Beershiva%20Public%20School%2C%20Chaukhutia%2C%20Almora%2C%20Uttarakhand%20263601&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+        />
       </div>
     </>
   );

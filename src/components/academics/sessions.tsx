@@ -6,12 +6,12 @@ const Sessions = () => {
   return (
     <section className="bg-[#F8F5FD] border-y border-[#ECE6FA] py-14 sm:py-16 lg:py-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Heading3 title="Session 2024-2025" />
+        <Heading3 title="Session 2027-2028" />
 
         <p className="text-[#5C5570] text-sm sm:text-[15px] leading-[1.75] text-center max-w-3xl mx-auto mt-5">
           At{" "}
           <span className="text-[#26184B] font-bold">
-            Beershiva School, Chaukhutiya
+            Beershiva Public School, Chaukhutia
           </span>{" "}
           we stand for respect towards a learner. Our aim is to impart to our
           student’s superior education in a safe environment which is conducive

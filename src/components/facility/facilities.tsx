@@ -6,7 +6,7 @@ const facilitiesData = [
   {
     title: "Library",
     description:
-      "The library is well stocked with books. Additionally, the subscription to newspapers and journals enhances students' knowledge, and the regular purchase of new books keeps the collection current. A diverse collection, including digital resources, would further enrich the learning experience. Comfortable reading spaces, knowledgeable library staff, and collaboration with teachers are crucial elements for fostering a positive environment. Implementing information literacy programs, organizing library events, and considering extended hours are also commendable practices that contribute to a thriving and dynamic library setting. Overall, your commitment to maintaining an engaging library bodes well for promoting a love of reading and supporting academic pursuits within the school community.",
+      "The school library at Beershiva Public School, Chaukhutia is well stocked with textbooks, reference books, storybooks, and age-appropriate reading material. Regular subscriptions to newspapers and periodicals help students build reading habits and stay informed beyond the classroom. With comfortable reading spaces and guidance from our staff, the library supports daily study, curiosity, and academic progress across every grade.",
     images: [
       "/assets/image/LIB. C.png",
       "/assets/image/libr 1 c.jpg",
@@ -16,7 +16,7 @@ const facilitiesData = [
   {
     title: "Laboratory",
     description:
-      "The school boasts well-equipped science laboratories, integral to the curriculum's scientific components. These laboratories are extensively utilized to support hands-on learning experiences, employing practical experiments whenever feasible to enrich students' understanding of scientific concepts.",
+      "Our campus features well-equipped science laboratories that bring classroom theory to life. Students regularly perform guided practical experiments to observe concepts firsthand, develop analytical thinking, and build a strong foundation in scientific inquiry under teacher supervision.",
     images: [
       "/assets/image/LAB C.png",
       "/assets/image/lab 1.jpg",
@@ -26,7 +26,7 @@ const facilitiesData = [
   {
     title: "Computer Lab",
     description:
-      "The school features a spacious and well-equipped computer lab, complemented by a dedicated computer lecture room. Students benefit from ample hands-on experience with computers, recognizing the contemporary demand for technological proficiency. To meet this demand, the lab is equipped with the latest hardware and software. Furthermore, the program's syllabus is regularly updated to align with current technological advancements, ensuring students are well-prepared for the evolving landscape of technology.",
+      "The school provides a dedicated computer lab equipped for hands-on digital learning. Students gain practical exposure to essential computing skills, productivity tools, and age-appropriate programming concepts aligned with a regularly updated curriculum that prepares them for modern technology.",
     images: [
       "/assets/image/COMP C.png",
       "/assets/image/comp c1.jpg",
@@ -36,7 +36,7 @@ const facilitiesData = [
   {
     title: "School Bus Facility",
     description:
-      "The bus routes and stops will be decided keeping in mind convenience to as many as possible. The change in bus route can be done on request of the parents, provided it does not cause any inconvenience to anybody else. The student should arrive at the stop 5 minutes prior to the arrival time of the bus. Buses will not wait for the latecomers.The safety of the student till he/she boards the bus is totally parent's responsibility.",
+      "Beershiva Public School, Chaukhutia operates school transport covering convenient local routes and stops. Route updates can be requested through the school office subject to feasibility and student safety. Parents are requested to ensure students arrive at their designated stop 5 minutes before scheduled pickup and to coordinate authorised handover at drop-off points. Our transport staff follows school safety guidelines during every trip to help ensure a smooth and secure commute.",
     images: [
       "/assets/image/bus 2 r.jpg",
       "/assets/image/BUS C.png",
@@ -46,7 +46,7 @@ const facilitiesData = [
   {
     title: "Music Room",
     description:
-      "Acoustic Considerations: Proper acoustic treatment to minimize sound reflections and create an environment that enhances the quality of music production. Instruments: A variety of musical instruments based on the needs of the music program, such as pianos, guitars, drums, string instruments, and wind instruments. Music Stands: Adjustable and sturdy music stands for holding sheet music during practice and performances. Piano/Keyboard: An acoustic piano or electronic keyboard for accompaniment and practice.",
+      "Our music room gives students a welcoming space to explore vocal and instrumental music. Equipped with keyboard and rhythm instruments, music stands, and practice space, the room supports regular music periods, cultural rehearsals, and school performances that nurture creativity, confidence, and teamwork.",
     images: [
       "/assets/image/MUSIC C.png",
       "/assets/image/music 1 c.jpg",
@@ -56,7 +56,7 @@ const facilitiesData = [
   {
     title: "Art Room",
     description:
-      "At Beershiva School, our Art Rooms are dynamic centers where imagination knows no bounds. We provide a nurturing environment across all four branches for students to explore diverse mediums, develop technical skills, and discover their unique artistic voice. We believe that art is essential for developing critical thinking, observation skills, and emotional intelligence.",
+      "At Beershiva Public School, Chaukhutia, the Art Room is a vibrant space where students express their imagination through drawing, painting, and craft. With guided practice across varied mediums, students strengthen observation skills, creativity, and fine motor coordination while building confidence in their artistic voice.",
     images: [
       "/assets/image/art 1 c.jpg",
       "/assets/image/art 2 c.jpg",

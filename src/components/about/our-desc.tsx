@@ -20,12 +20,12 @@ const OurDesc = () => {
         <IconCard />
 
         <p className="text-[#5C5570] text-sm sm:text-[15px] leading-[1.75] max-w-3xl mx-auto text-center">
-          Beershiva School, located in Chaukhutiya, was established on July 4, 1977, in
-          the heart of the city with an initial enrollment of only 60 children.
-          This co-educational English-medium school was founded by the late Shri.
-          and Smt. N.N.D. Bhatt. The school&apos;s origin, existence, and
-          development can be attributed to the unwavering efforts of the late Mr.
-          N.N.D. Bhatt.
+          Beershiva Public School, located at Village Chinoni, Chaukhutia
+          (Almora), opened on February 4, 2010, as a co-educational
+          English-medium school. It is part of the Beersheba Group of
+          Institutions, founded by the late Shri and Smt. N. N. D. Bhatt (whose
+          first campus began on July 4, 1977). The school&apos;s growth and
+          commitment to quality education reflect their enduring vision.
         </p>
 
         <div className="max-w-4xl mx-auto mt-10 overflow-x-auto rounded-2xl bg-white border border-[#EFEBF7] shadow-[0_14px_36px_rgba(38,24,75,0.06)]">

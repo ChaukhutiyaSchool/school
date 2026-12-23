@@ -22,20 +22,23 @@ const About = () => {
           />
 
           <p className="text-[#5C5570] text-[14px] sm:text-[15px] leading-[1.75] mt-5">
-            Established in the heart of Chaukhutia, Beershiva School began its
-            January 2010, Under the visionary leadership of the late Shri and Smt N. N. D. Bhatt. starting with a few students, their dedication and
-            inspiration have been pivotal in shaping the school&apos;s growth and
-            commitment to educational excellence. Today, Beershiva School stands
-            as a premier co-educational English-medium institution, renowned for
-            its nurturing environment and comprehensive curriculum.
+            Established in the heart of Chaukhutia, Beershiva Public School
+            opened on 4 February 2010 under the visionary leadership of the late
+            Shri and Smt. N. N. D. Bhatt. Starting with a small group of
+            students, their dedication and inspiration have been pivotal in
+            shaping the school&apos;s growth and commitment to educational
+            excellence. Today, Beershiva Public School stands as a co-educational
+            English-medium institution known for its nurturing environment and
+            well-rounded curriculum.
           </p>
           <p className="text-[#5C5570] text-[14px] sm:text-[15px] leading-[1.75] mt-4">
-            Over the years, Beershiva School has expanded to accommodate a
-            diverse student body and a dedicated faculty committed to holistic
-            development. With a rich legacy of many years of academic excellence, our school features a library of over 3000 books and
-            advanced facilities, including a well-equipped computer lab with 10 computers. Affiliated with CBSE and
-            adhering to state government norms, we uphold rigorous standards in
-            education to prepare students for a successful future.
+            Over the years, the school has expanded to serve a diverse student
+            body with dedicated faculty committed to holistic development. Our
+            campus features a well-stocked library, science laboratories, and a
+            computer lab for hands-on learning. Affiliated with CBSE (Affiliation
+            No. 3530584) and adhering to state government norms, we uphold
+            strong academic standards to prepare students for a successful
+            future.
           </p>
         </div>
 

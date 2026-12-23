@@ -12,7 +12,7 @@ export default function Home() {
       <Banner
         source="/assets/image/A C.jpg"
         title="About School"
-        description="Beershiva - Chaukhutiya"
+        description="Beershiva - Chaukhutia"
       />
       <About />
       <OurDesc />

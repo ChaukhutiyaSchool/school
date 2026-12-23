@@ -30,7 +30,7 @@ const page = async () => {
     <>
       <Banner
         title="Gallery"
-        description="Beershiva - Chaukhutiya"
+        description="Beershiva - Chaukhutia"
         source="/assets/image/gallery.jpg"
       />
       <section className="bg-[#F8F5FD] py-14 sm:py-16 lg:py-20">

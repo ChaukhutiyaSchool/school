@@ -96,7 +96,7 @@ const Video = ({ featured }: { featured: FeaturedItem[] }) => {
               <p
                 className={`${poppins.className} text-lg font-extrabold text-[#26184B]`}
               >
-                15+
+                16+
               </p>
               <p className="text-[11px] font-medium text-[#6B6480] mt-0.5">
                 Years of Legacy
