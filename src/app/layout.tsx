@@ -25,19 +25,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${latto.className} bg-white overflow-x-hidden`}>
+      <body className={`${latto.className} bg-white overflow-x-clip`}>
         <TopHeader />
         <Header />
         <Marque />
         {children}
         <Footer />
-        <div className="p-5">
-          <p className={`${poppins.className} text-center font-medium`}>
-            @Copyright 2024 All Rights Reserved
-          </p>
-          <p className={`${poppins.className} text-center font-medium`}>
-            <Link href={"https://preettech.com/"}>Developed by Preet Tech</Link>
-          </p>
+        <div className="bg-[#1C1138] border-t border-white/10 py-4 px-4">
+          <div
+            className={`${poppins.className} max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/75 font-medium`}
+          >
+            <p>@Copyright 2024 All Rights Reserved</p>
+            <p>
+              <Link
+                href={"https://preettech.com/"}
+                className="hover:text-white transition-colors"
+              >
+                Developed by Preet Tech
+              </Link>
+            </p>
+          </div>
         </div>
       </body>
     </html>

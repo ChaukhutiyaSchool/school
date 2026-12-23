@@ -4,15 +4,15 @@ import Slider from "../swiper/slider";
 const HeroSection = ({
   video,
 }: {
-  video: {
-    homeVideoBanner: {
+  video?: {
+    homeVideoBanner?: {
       url: string;
     }[];
   }[];
 }) => {
   return (
-    <section>
-      <Slider source={video[0]} />
+    <section aria-label="Welcome hero">
+      <Slider source={video?.[0]} />
     </section>
   );
 };

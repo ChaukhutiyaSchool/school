@@ -1,29 +1,51 @@
 import { BookMarked } from "lucide-react";
 import React from "react";
+import { poppins } from "@/utils/font";
+
+const STATS = [
+  { value: "5000+", label: "Alumni's", featured: false },
+  { value: "47+", label: "Years of Excellence", featured: true },
+  { value: "3000+", label: "Books", featured: false },
+  { value: "70+", label: "Computers", featured: false },
+];
 
 const IconCard = () => {
   return (
-    <div className="grid grid-cols-1 py-10 px-5 md:px-10 md:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
-      <div className="bg-white shadow-lg flex-col p-5 rounded-xl flex justify-center items-center">
-        <BookMarked size={60} className="text-[#3B2565]" />
-        <p className="text-lg font-semibold mt-3 md:mt-5">{5000}+</p>
-        <p>Alumni&apos;s</p>
-      </div>
-      <div className="bg-[#3B2565] shadow-lg flex-col p-5 rounded-xl flex justify-center items-center">
-        <BookMarked size={60} className="text-white" />
-        <p className="text-lg text-white font-semibold mt-3 md:mt-5">{47}+</p>
-        <p className="text-white">Years of Excellence</p>
-      </div>
-      <div className="bg-white shadow-lg flex-col p-5 rounded-xl flex justify-center items-center">
-        <BookMarked size={60} className="text-[#3B2565]" />
-        <p className="text-lg font-semibold mt-3 md:mt-5">{3000}+</p>
-        <p>Books</p>
-      </div>
-      <div className="bg-white shadow-lg flex-col p-5 rounded-xl flex justify-center items-center">
-        <BookMarked size={60} className="text-[#3B2565]" />
-        <p className="text-lg font-semibold mt-3 md:mt-5">{70}+</p>
-        <p>Computers</p>
-      </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 my-10">
+      {STATS.map((stat) => (
+        <div
+          key={stat.label}
+          className={
+            stat.featured
+              ? "rounded-2xl bg-gradient-to-br from-[#3E2A6E] to-[#2C1C52] text-white p-6 sm:p-7 flex flex-col items-center text-center shadow-[0_14px_36px_rgba(38,24,75,0.18)]"
+              : "rounded-2xl bg-white border border-[#EFEBF7] p-6 sm:p-7 flex flex-col items-center text-center shadow-[0_8px_28px_rgba(38,24,75,0.05)]"
+          }
+        >
+          <div
+            className={
+              stat.featured
+                ? "w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white"
+                : "w-12 h-12 rounded-xl bg-[#FDF0F0] flex items-center justify-center text-[#E8524A]"
+            }
+          >
+            <BookMarked className="w-6 h-6" />
+          </div>
+          <p
+            className={`${poppins.className} text-2xl sm:text-3xl font-extrabold mt-4 ${
+              stat.featured ? "text-white" : "text-[#26184B]"
+            }`}
+          >
+            {stat.value}
+          </p>
+          <p
+            className={`text-xs sm:text-sm font-medium mt-1 ${
+              stat.featured ? "text-white/80" : "text-[#6B6480]"
+            }`}
+          >
+            {stat.label}
+          </p>
+        </div>
+      ))}
     </div>
   );
 };

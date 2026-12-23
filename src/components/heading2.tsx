@@ -7,11 +7,17 @@ type Props = {
 
 const Heading2 = ({ title }: Props) => {
   return (
-    <h1
-      className={`${poppins.className} font-bold  text-[#3B2565] text-3xl md:text-4xl tracking-normal text-balance`}
-    >
-      {title}
-    </h1>
+    <div>
+      <h2
+        className={`${poppins.className} font-extrabold text-[#26184B] text-3xl sm:text-4xl tracking-tight text-balance`}
+      >
+        {title}
+      </h2>
+      <div
+        className="w-10 h-[3px] rounded-full bg-[#E8524A] mt-2.5"
+        aria-hidden="true"
+      />
+    </div>
   );
 };
 

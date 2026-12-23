@@ -1,27 +1,43 @@
 import { poppins } from "@/utils/font";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
 type VideoCardProps = {
-  source: string;
+  icon: React.ReactNode;
+  iconBgClass: string;
   title: string;
   desc: string;
   link: string;
 };
 
-const VideoCard = ({ source, title, desc, link }: VideoCardProps) => {
+const VideoCard = ({
+  icon,
+  iconBgClass,
+  title,
+  desc,
+  link,
+}: VideoCardProps) => {
   return (
-    <Link href={`${link}`}>
-      <div className="w-36 shadow-xl lg:w-52 p-5 bg-white flex flex-col items-center gap-5 pb-10">
-        <Image src={source} width={80} height={80} alt="logo" />
-        <h5
-          className={`${poppins.className} text-lg lg:text-xl font-bold text-balance underline underline-offset-8 decoration-[#E74040]`}
+    <Link
+      href={link}
+      className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B2565] focus-visible:ring-offset-2"
+    >
+      <article className="h-full rounded-2xl bg-white border border-[#EFEAF8] px-6 py-7 text-center shadow-[0_12px_36px_rgba(38,24,75,0.06)] transition-all duration-200 group-hover:shadow-[0_16px_44px_rgba(38,24,75,0.11)] group-hover:-translate-y-0.5 flex flex-col items-center">
+        <div
+          className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${iconBgClass}`}
+          aria-hidden="true"
+        >
+          {icon}
+        </div>
+        <h3
+          className={`${poppins.className} text-base font-bold text-[#26184B] mb-2`}
         >
           {title}
-        </h5>
-        <p className="text-gray-600 text-sm md:text-base font-medium">{desc}</p>
-      </div>
+        </h3>
+        <p className="text-xs sm:text-[13px] text-[#78718C] leading-relaxed max-w-[210px]">
+          {desc}
+        </p>
+      </article>
     </Link>
   );
 };

@@ -32,27 +32,45 @@ const page = async () => {
         source="/assets/image/aboutImage.jpg"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {response?.chaukhutiyaBlogs.map((blog) => (
-          <div className=" bg-white w-72 lg:w-80 mx-auto" key={blog?.id}>
-            <Image
-              src={blog?.mainImage?.url}
-              alt="events"
-              width={400}
-              height={150}
-              className="h-60 w-80"
-            />
+      <section className="bg-[#F8F5FD] py-14 sm:py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {response?.chaukhutiyaBlogs.map((blog) => (
+            <article
+              key={blog?.id}
+              className="bg-white rounded-2xl border border-[#EFEBF7] shadow-[0_8px_28px_rgba(38,24,75,0.06)] overflow-hidden hover:shadow-[0_18px_40px_rgba(38,24,75,0.12)] transition-all duration-300 flex flex-col"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF9FC]">
+                <Image
+                  src={blog?.mainImage?.url}
+                  alt={blog?.title || "events"}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
 
-            <Link href={`/blog/${blog?.slug}`}>
-              <h3 className="px-2 py-1 text-[#3B2565] text-2xl font-semibold tracking-tight leading-snug">
-                {blog?.title}
-              </h3>
-            </Link>
+              <div className="p-5 flex flex-col flex-1">
+                <Link href={`/blog/${blog?.slug}`}>
+                  <h3 className="text-[#26184B] hover:text-[#C93636] text-lg font-bold tracking-tight leading-snug line-clamp-2 transition-colors">
+                    {blog?.title}
+                  </h3>
+                </Link>
 
-            <p className="px-2 py-1 text-gray-600">{blog?.shortDesc}</p>
-          </div>
-        ))}
-      </div>
+                <p className="mt-2.5 text-sm text-[#5C5570] leading-relaxed line-clamp-3 flex-1">
+                  {blog?.shortDesc}
+                </p>
+
+                <Link
+                  href={`/blog/${blog?.slug}`}
+                  className="mt-4 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#34235C] hover:text-[#E8524A] transition-colors"
+                >
+                  Read More →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </>
   );
 };

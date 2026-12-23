@@ -29,12 +29,20 @@ const DISCLOSURE_QUERY = `
 `;
 
 const DisclosureRow = ({ title, url, index }: DisclosureRowProps) => (
-  <tr key={index} className="border-2 border-[#3B2565]">
-    <td className="text-lg lg:text-xl font-semibold py-2 px-5">{title}</td>
-    <td className="border-l-2 border-[#3B2565] py-2 px-5">
-      <div className="flex justify-center items-center">
-         <Link href={url.startsWith('http') ? url : `https://${url}`} target="_blank">
-          <Button>View Details</Button>
+  <tr key={index} className="hover:bg-[#FAF9FC] transition-colors">
+    <td className="text-sm sm:text-base font-semibold text-[#26184B] py-4 px-6">
+      {title}
+    </td>
+    <td className="py-4 px-6 w-44">
+      <div className="flex justify-end items-center">
+        <Link
+          href={url.startsWith("http") ? url : `https://${url}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Button className="rounded-full bg-[#34235C] hover:bg-[#251748] text-white text-xs font-semibold px-5">
+            View Details
+          </Button>
         </Link>
       </div>
     </td>
@@ -55,11 +63,13 @@ const page = async () => {
             title="Disclosure"
             description="Beersheba - Chaukhutiya"
           />
-          <section className="container p-5 lg:p-10">
-            <Heading3 title="Mandatory Disclosure" />
-            <p className="text-center text-gray-600 mt-10">
-              No disclosure documents available.
-            </p>
+          <section className="bg-[#F8F5FD] py-14 sm:py-16 lg:py-20">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Heading3 title="Mandatory Disclosure" />
+              <div className="mt-10 rounded-2xl bg-white border border-[#EFEBF7] p-10 text-center text-[#5C5570]">
+                No disclosure documents available.
+              </div>
+            </div>
           </section>
         </>
       );
@@ -73,12 +83,22 @@ const page = async () => {
           description="Beersheba - Chaukhutiya"
         />
 
-        <section className="container p-5 lg:p-10">
-          <Heading3 title="Mandatory Disclosure" />
-          <div className="lg:p-10">
-            <div className="max-w-4xl mx-auto overflow-x-auto">
-              <table className="w-full my-10 text-[#3B2565] border-collapse">
-                <tbody>
+        <section className="bg-[#F8F5FD] py-14 sm:py-16 lg:py-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Heading3 title="Mandatory Disclosure" />
+            <div className="mt-10 overflow-x-auto rounded-2xl bg-white border border-[#EFEBF7] shadow-[0_14px_36px_rgba(38,24,75,0.06)]">
+              <table className="w-full min-w-[520px]">
+                <thead>
+                  <tr className="bg-gradient-to-r from-[#34235C] to-[#251748] text-white text-left">
+                    <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider">
+                      Document Title
+                    </th>
+                    <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-right">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EFEBF7]">
                   {disclosures.map((disclosure) =>
                     disclosure.title.map((title, index) => (
                       <DisclosureRow
@@ -105,11 +125,13 @@ const page = async () => {
           title="Disclosure"
           description="Beersheba - Chaukhutiya"
         />
-        <section className="container p-5 lg:p-10">
-          <Heading3 title="Mandatory Disclosure" />
-          <p className="text-center text-red-600 mt-10">
-            Error loading disclosure documents.
-          </p>
+        <section className="bg-[#F8F5FD] py-14 sm:py-16 lg:py-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Heading3 title="Mandatory Disclosure" />
+            <div className="mt-10 rounded-2xl bg-white border border-[#F2C6C4] p-10 text-center text-[#C93636] font-medium">
+              Error loading disclosure documents.
+            </div>
+          </div>
         </section>
       </>
     );

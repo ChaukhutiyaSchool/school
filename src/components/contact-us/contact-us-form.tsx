@@ -64,20 +64,22 @@ const ContactUsForm = () => {
   }
 
   return (
-    <div className="p-10 relative">
+    <div className="p-5 sm:p-8 lg:p-10 relative">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 ">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField
               control={form.control}
               name="firstName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>First Name</FormLabel>
+                  <FormLabel className="text-[#26184B] font-semibold">
+                    First Name
+                  </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Enter your First Name"
-                      className="w-full"
+                      className="w-full h-11 rounded-xl border-[#E5DDF7] focus-visible:ring-[#3B2565]"
                       {...field}
                     />
                   </FormControl>
@@ -90,24 +92,36 @@ const ContactUsForm = () => {
               name="lastName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Last Name</FormLabel>
+                  <FormLabel className="text-[#26184B] font-semibold">
+                    Last Name
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your Last Name" {...field} />
+                    <Input
+                      placeholder="Enter your Last Name"
+                      className="h-11 rounded-xl border-[#E5DDF7] focus-visible:ring-[#3B2565]"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 ">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel className="text-[#26184B] font-semibold">
+                    Email
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter Your Email" {...field} />
+                    <Input
+                      placeholder="Enter Your Email"
+                      className="h-11 rounded-xl border-[#E5DDF7] focus-visible:ring-[#3B2565]"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -118,9 +132,15 @@ const ContactUsForm = () => {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phone</FormLabel>
+                  <FormLabel className="text-[#26184B] font-semibold">
+                    Phone
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your Phone" {...field} />
+                    <Input
+                      placeholder="Enter your Phone"
+                      className="h-11 rounded-xl border-[#E5DDF7] focus-visible:ring-[#3B2565]"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -132,9 +152,15 @@ const ContactUsForm = () => {
             name="subject"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Subject</FormLabel>
+                <FormLabel className="text-[#26184B] font-semibold">
+                  Subject
+                </FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter Subject" {...field} />
+                  <Input
+                    placeholder="Enter Subject"
+                    className="h-11 rounded-xl border-[#E5DDF7] focus-visible:ring-[#3B2565]"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -145,11 +171,13 @@ const ContactUsForm = () => {
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Message</FormLabel>
+                <FormLabel className="text-[#26184B] font-semibold">
+                  Message
+                </FormLabel>
                 <FormControl>
                   <Textarea
                     placeholder="Tell us a little bit about yourself"
-                    className="resize-none"
+                    className="resize-none min-h-[110px] rounded-xl border-[#E5DDF7] focus-visible:ring-[#3B2565]"
                     {...field}
                   />
                 </FormControl>
@@ -157,15 +185,23 @@ const ContactUsForm = () => {
               </FormItem>
             )}
           />
-          <Button type="submit">Submit</Button>
+          <div className="pt-2">
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="rounded-full bg-[#34235C] hover:bg-[#251748] text-white font-bold text-xs uppercase tracking-wider px-8 py-3 h-auto shadow-md shadow-[#34235C]/20"
+            >
+              Submit
+            </Button>
+          </div>
         </form>
       </Form>
-      <div className="absolute">
+      <div className="pointer-events-none hidden sm:block absolute bottom-0 right-4 opacity-80">
         <Image
           src={"/assets/image/letter_send 1.png"}
           alt="Contact us"
-          width={200}
-          height={200}
+          width={150}
+          height={150}
         />
       </div>
     </div>

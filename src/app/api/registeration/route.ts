@@ -21,24 +21,26 @@ export async function POST(req: Request) {
 
   const service = google.sheets({ version: "v4", auth });
 
-  let range = ["Chaukhutiya!A:M"];
+  let range = ["Chaukhutiya!A:O"];
 
   try {
     const body = await req.json();
     const {
-      classes,
-      name,
-      fatherName,
-      motherName,
-      gender,
-      email,
-      phoneNumber,
-      category,
-      lastSchoolName,
-      fatherOccupation,
-      motherOccupation,
-      annualIncome,
-      referedBy,
+      classes = "",
+      name = "",
+      fatherName = "",
+      motherName = "",
+      gender = "",
+      email = "",
+      phoneNumber = "",
+      category = "",
+      lastSchoolName = "",
+      fatherOccupation = "",
+      motherOccupation = "",
+      annualIncome = "",
+      referedBy = "",
+      dob = "",
+      motherPhoneNumber = "",
     } = body;
 
     let values = [
@@ -56,6 +58,8 @@ export async function POST(req: Request) {
         motherOccupation,
         annualIncome,
         referedBy,
+        dob,
+        motherPhoneNumber,
       ],
     ];
 

@@ -67,75 +67,81 @@ const facilitiesData = [
 
 const Facilities = () => {
   return (
-    <section className="py-12 px-5 lg:px-16 bg-slate-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#3B2565] relative inline-block">
+    <section className="py-14 sm:py-16 lg:py-20 bg-[#F8F5FD]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-flex items-center rounded-full bg-[#FDF0F0] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#C93636]">
+            Campus Infrastructure
+          </span>
+          <h1 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#26184B] tracking-tight">
             Our School Facilities
-            <span className="block h-1 w-24 bg-[#DB2F2F] mx-auto mt-3"></span>
           </h1>
-          <p className="text-gray-600 mt-4 max-w-2xl mx-auto">
+          <span className="block h-[3px] w-10 rounded-full bg-[#E8524A] mx-auto mt-3"></span>
+          <p className="text-[#5C5570] text-sm sm:text-[15px] mt-4 leading-relaxed">
             Explore the modern facilities we offer to enhance the learning
             experience of our students
           </p>
         </div>
 
-        {facilitiesData.map((facility, index) => (
-          <div
-            key={index}
-            className="bg-white rounded-xl shadow-lg overflow-hidden mb-16 transition-transform hover:scale-[1.01]"
-          >
-            <div
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-8 ${
-                index % 2 === 0 ? "" : "lg:flex-row-reverse"
-              }`}
+        <div className="space-y-10 lg:space-y-12">
+          {facilitiesData.map((facility, index) => (
+            <article
+              key={index}
+              className="bg-white rounded-3xl border border-[#EFEBF7] shadow-[0_18px_50px_rgba(38,24,75,0.06)] overflow-hidden p-5 sm:p-7 lg:p-8"
             >
-              <div className={`${index % 2 === 0 ? "order-1" : "lg:order-2"}`}>
-                <div className="relative h-[350px] overflow-hidden">
-                  <Image
-                    src={facility.images[0]}
-                    alt={facility.title}
-                    width={700}
-                    height={400}
-                    className="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-2 mt-2">
-                  <div className="overflow-hidden rounded-md">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                <div
+                  className={`lg:col-span-6 ${
+                    index % 2 === 0 ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-sm bg-[#FAF9FC]">
                     <Image
-                      src={facility.images[1]}
-                      alt={`${facility.title} view 2`}
-                      width={300}
-                      height={300}
-                      className="w-full h-[180px] object-cover hover:scale-110 transition-transform duration-500"
+                      src={facility.images[0]}
+                      alt={facility.title}
+                      fill
+                      sizes="(max-width: 1024px) 92vw, 500px"
+                      className="object-cover transition-transform hover:scale-105 duration-500"
                     />
                   </div>
-                  <div className="overflow-hidden rounded-md">
-                    <Image
-                      src={facility.images[2]}
-                      alt={`${facility.title} view 3`}
-                      width={300}
-                      height={300}
-                      className="w-full h-[180px] object-cover hover:scale-110 transition-transform duration-500"
-                    />
+                  <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#FAF9FC]">
+                      <Image
+                        src={facility.images[1]}
+                        alt={`${facility.title} view 2`}
+                        fill
+                        sizes="(max-width: 1024px) 45vw, 240px"
+                        className="object-cover hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#FAF9FC]">
+                      <Image
+                        src={facility.images[2]}
+                        alt={`${facility.title} view 3`}
+                        fill
+                        sizes="(max-width: 1024px) 45vw, 240px"
+                        className="object-cover hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div
-                className={`flex justify-center flex-col p-6 lg:p-8 ${
-                  index % 2 === 0 ? "order-2" : "lg:order-1"
-                }`}
-              >
-                <div className="border-l-4 border-[#DB2F2F] pl-4 mb-4">
+                <div
+                  className={`lg:col-span-6 flex justify-center flex-col ${
+                    index % 2 === 0 ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <span className="inline-flex w-fit items-center rounded-full bg-[#EFE9FA] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#3B2565] mb-3">
+                    Facility 0{index + 1}
+                  </span>
                   <Heading2 title={facility.title} />
+                  <p className="mt-5 text-sm sm:text-[15px] leading-[1.8] text-[#5C5570]">
+                    {facility.description}
+                  </p>
                 </div>
-                <p className="text-sm md:text-base leading-relaxed text-gray-600">
-                  {facility.description}
-                </p>
               </div>
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

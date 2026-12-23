@@ -1,114 +1,164 @@
 import React from "react";
-import Heading3 from "../heading3";
 import Image from "next/image";
 import { poppins } from "@/utils/font";
-import { CircleCheckBig } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Target } from "lucide-react";
 
 const MissionAndValues = () => {
   return (
-    <section className="container p-2 lg:p-10">
-      <Heading3 title=" Vision & Our Values" />
-
-      <div className="my-5 p-2 lg:p-10 grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <div className="col-span-2 p-3 lg:p-5 rounded-lg bg-[#D6C9EF]/80">
-          <div className="flex gap-5 items-center">
-            <Image
-              src={"/assets/image/accountability (2) 1.png"}
-              alt="logo Mission and Values"
-              width={60}
-              height={60}
-            />
-            <h4
-              className={`${poppins.className} text-[#3B2565] text-lg font-bold underline underline-offset-4 text-balance`}
-            >
-              Our Core Values
-            </h4>
-          </div>
-          <p className="text-[#3B2565] lg:text-base my-3 font-medium">
-            At Beershiva School, we are committed to fostering a nurturing and
-            inclusive environment where every student can thrive. We emphasize
-            the importance of holistic development, ensuring that our students
-            are well-prepared for the challenges of the future.
-          </p>
-          <div className="text-[#3B2565] ">
-            <div className="flex gap-5 items-center my-2">
-              <CircleCheckBig size={20} color="#DE4848" />{" "}
-              <p className="text-base">Honesty and Respect</p>
-            </div>
-            <div className="flex gap-5 items-center my-2">
-              <CircleCheckBig size={20} color="#DE4848" />{" "}
-              <p className="text-base"> Creativity and Excellence</p>
-            </div>
-          </div>
-        </div>
-        <div className="col-span-2 lg:col-span-1">
-          <Image
-            src={"/assets/image/vision r.jpg"}
-            alt="About"
-            width={250}
-            height={200}
-            className=" w-full h-80 flex rounded-md justify-center items-center"
+    <section
+      aria-labelledby="vision-values-heading"
+      className="bg-white py-14 sm:py-16 lg:py-20"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Header */}
+        <div className="text-center max-w-2xl mx-auto">
+          <h2
+            id="vision-values-heading"
+            className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-[#26184B] tracking-tight`}
+          >
+            Vision &amp; Our Values
+          </h2>
+          <div
+            className="w-10 h-[3px] rounded-full bg-[#E8524A] mx-auto mt-2.5"
+            aria-hidden="true"
           />
+          <p className="mt-3 text-xs sm:text-sm text-[#6E6784] leading-relaxed">
+            Nurturing the leaders of tomorrow through a balanced approach to
+            academic excellence and moral character.
+          </p>
         </div>
-        <div className="col-span-2 lg:col-span-1 p-5 rounded-lg bg-[#D6C9EF]/80 text-[#3B2565]">
-          <div className="flex gap-5 items-center">
+
+        {/* Bento Grid */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5">
+          {/* Card 1: Our Core Values */}
+          <article className="md:col-span-6 rounded-2xl bg-[#ECE6FA] border border-[#E5DDF7] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div
+                className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#E8524A]"
+                aria-hidden="true"
+              >
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+
+              <h3
+                className={`${poppins.className} mt-5 text-lg sm:text-xl font-bold text-[#26184B]`}
+              >
+                Our Core Values
+              </h3>
+
+              <p className="mt-2.5 text-[13px] sm:text-sm text-[#58506F] leading-relaxed">
+                At Beershiva School, we are committed to fostering a nurturing
+                and inclusive environment where every student can thrive.
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#26184B] shadow-sm border border-[#E7E0F6]">
+                <CheckCircle2
+                  className="w-3.5 h-3.5 text-[#E8524A] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Honesty &amp; Respect</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#26184B] shadow-sm border border-[#E7E0F6]">
+                <CheckCircle2
+                  className="w-3.5 h-3.5 text-[#E8524A] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Excellence</span>
+              </span>
+            </div>
+          </article>
+
+          {/* Card 2: Our Vision Image */}
+          <article className="md:col-span-3 relative min-h-[240px] sm:min-h-[260px] rounded-2xl overflow-hidden shadow-sm">
             <Image
-              src={"/assets/image/ep_view.png"}
-              alt="logo Mission and Values"
-              width={60}
-              height={60}
+              src="/assets/image/vision r.jpg"
+              alt="Beershiva School campus courtyard representing our vision"
+              fill
+              sizes="(max-width: 768px) 100vw, 25vw"
+              className="object-cover"
             />
-            <h4
-              className={`${poppins.className} text-[#3B2565] text-lg font-bold underline underline-offset-4 text-balance`}
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-[#130C24]/85 via-[#130C24]/20 to-transparent"
+              aria-hidden="true"
+            />
+            <h3
+              className={`${poppins.className} absolute bottom-4 left-4 text-sm sm:text-base font-extrabold uppercase tracking-wide text-white`}
             >
               Our Vision
-            </h4>
-          </div>
-          <p className="text-[rgb(59,37,101)] text-sm lg:text-base my-3">
-            At Beershiva School, we are committed to fostering a nurturing and
-            inclusive environment where every student can thrive. We emphasize
-            the importance of holistic development, ensuring that our students
-            are well-prepared for the challenges of the future.
-          </p>
-        </div>
-        <div className="col-span-2">
-          <Image
-            src={"/assets/image/mission r.jpg"}
-            alt="About"
-            width={600}
-            height={300}
-            className="h-80 w-full flex justify-center object-cover items-center rounded-md"
-          />
-        </div>
-        <div className="col-span-2 p-3 rounded-lg bg-[#D6C9EF]/80">
-          <div className="flex gap-5 items-center">
+            </h3>
+          </article>
+
+          {/* Card 3: Vision Details */}
+          <article className="md:col-span-3 rounded-2xl bg-white border border-[#EFEBF7] p-6 shadow-[0_8px_30px_rgba(38,24,75,0.05)] flex flex-col">
+            <div
+              className="w-10 h-10 rounded-xl bg-[#FDF0F0] flex items-center justify-center text-[#E8524A]"
+              aria-hidden="true"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+
+            <h3
+              className={`${poppins.className} mt-5 text-base font-bold text-[#26184B]`}
+            >
+              Vision Details
+            </h3>
+
+            <p className="mt-2 text-xs sm:text-[13px] text-[#6B6480] leading-relaxed">
+              At Beershiva School, we are committed to fostering a nurturing
+              environment.
+            </p>
+          </article>
+
+          {/* Card 4: Our Mission Image */}
+          <article className="md:col-span-5 relative min-h-[210px] sm:min-h-[230px] rounded-2xl overflow-hidden shadow-sm">
             <Image
-              src={"/assets/image/Vector-icon.png"}
-              alt="logo Mission and Values"
-              width={60}
-              height={60}
+              src="/assets/image/mission r.jpg"
+              alt="Beershiva School students representing our mission"
+              fill
+              sizes="(max-width: 768px) 100vw, 42vw"
+              className="object-cover"
             />
-            <h4
-              className={`${poppins.className}text-[#3B2565] text-lg font-bold underline underline-offset-4 text-balance`}
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-[#130C24]/85 via-[#130C24]/20 to-transparent"
+              aria-hidden="true"
+            />
+            <h3
+              className={`${poppins.className} absolute bottom-4 left-5 text-sm sm:text-base font-extrabold uppercase tracking-wide text-white`}
             >
               Our Mission
-            </h4>
-          </div>
-          <p className="text-[#3B2565] text-sm lg:text-base my-3">
-            Our mission at Beershiva School is to provide a comprehensive and
-            holistic education that nurtures academic excellence, personal
-            growth, and social responsibility. We are dedicated to fostering a
-            supportive and inclusive environment where students can explore
-            their passions and develop the skills needed for future success.
-          </p>
-          <div className="text-[#3B2565] ">
-            <div className="flex gap-5 items-center my-2">
-              <CircleCheckBig color="#DE4848" /> <p> Comprehensive Education</p>
+            </h3>
+          </article>
+
+          {/* Card 5: Deep Purple Mission Statement Card */}
+          <article className="md:col-span-7 rounded-2xl bg-gradient-to-br from-[#3E2A6E] to-[#2C1C52] p-6 sm:p-8 text-white shadow-[0_14px_36px_rgba(38,24,75,0.16)] flex items-center">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5">
+              <div
+                className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <Target className="w-5 h-5 text-white/90" />
+              </div>
+
+              <div>
+                <p className="text-xs sm:text-sm text-white/90 leading-relaxed max-w-md">
+                  Our mission is to provide a comprehensive education that
+                  nurtures academic excellence, personal growth, and social
+                  responsibility.
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/95">
+                    Holistic Growth
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white/95">
+                    Innovation
+                  </span>
+                </div>
+              </div>
             </div>
-            <div className="flex gap-5 items-center my-2">
-              <CircleCheckBig color="#DE4848" /> <p>Personal Growth</p>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

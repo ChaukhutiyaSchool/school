@@ -1,6 +1,6 @@
 "use client";
+
 import React, { useState } from "react";
-import Heading3 from "../heading3";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -9,7 +9,6 @@ import axios from "axios";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -23,368 +22,477 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { CalendarIcon } from "lucide-react";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
-import { format } from "date-fns";
+import { poppins } from "@/utils/font";
+
+const CLASS_OPTIONS = [
+  "Play Group",
+  "Nursery",
+  "LKG",
+  "UKG",
+  "Class I",
+  "Class II",
+  "Class III",
+  "Class IV",
+  "Class V",
+  "Class VI",
+  "Class VII",
+  "Class VIII",
+  "Class IX",
+  "Class X",
+  "Class XI",
+  "Class XII",
+];
 
 const formSchema = z.object({
-  classes: z.string({
-    required_error: "Please select the class.",
+  classes: z.string().min(1, "Please select a class."),
+  name: z.string().min(2, "Please enter student's full name.").max(100),
+  dob: z.string().min(1, "Date of birth is required."),
+  gender: z.string().min(1, "Please select a gender."),
+  fatherName: z.string().min(2, "Please enter father's full name.").max(100),
+  motherName: z.string().min(2, "Please enter mother's full name.").max(100),
+  phoneNumber: z
+    .string()
+    .regex(/^\d{10}$/, "Please enter a valid 10-digit mobile number."),
+  motherPhoneNumber: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || /^\d{10}$/.test(val),
+      "Please enter a valid 10-digit mobile number."
+    ),
+  email: z.string().email("Please enter a valid email address."),
+  category: z.string().min(1, "Please select a category."),
+  lastSchoolName: z.string().optional(),
+  referedBy: z.string().optional(),
+  consent: z.boolean().refine((val) => val === true, {
+    message: "Please provide your consent to submit the enquiry.",
   }),
-  name: z.string().min(5).max(20),
-  fatherName: z.string().min(5).max(20),
-  motherName: z.string().min(5).max(20),
-  gender: z.string({
-    required_error: "Please select the gender.",
-  }),
-  dob: z.date({
-    required_error: "A date of birth is required.",
-  }),
-  email: z.string().email(),
-  phoneNumber: z.string().min(10).max(10),
-  category: z.string({
-    required_error: "Please select the Category.",
-  }),
-  lastSchoolName: z.string().min(5),
-  fatherOccupation: z.string({
-    required_error: "Please select the class.",
-  }),
-  motherOccupation: z.string({
-    required_error: "Please select the class.",
-  }),
-  annualIncome: z.string().min(5).max(10),
-  referedBy: z.string().min(5).max(20),
 });
+
+type FormValues = z.infer<typeof formSchema>;
+
+const inputClassName =
+  "h-11 rounded-lg border border-gray-200 bg-white text-sm text-[#26184B] placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-[#3B2565]/25 focus-visible:border-[#3B2565]";
 
 const RegisterationForm = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       classes: "",
       name: "",
+      dob: "",
+      gender: "",
       fatherName: "",
       motherName: "",
-      gender: "",
-      email: "",
       phoneNumber: "",
+      motherPhoneNumber: "",
+      email: "",
       category: "",
       lastSchoolName: "",
-      fatherOccupation: "",
-      motherOccupation: "",
-      annualIncome: "",
       referedBy: "",
+      consent: false,
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  async function onSubmit(values: FormValues) {
     setIsLoading(true);
+    setStatus("idle");
     try {
-      const resp = await axios.post("/api/registeration", {
+      await axios.post("/api/registeration", {
         classes: values.classes,
         name: values.name,
+        dob: values.dob,
+        gender: values.gender,
         fatherName: values.fatherName,
         motherName: values.motherName,
-        gender: values.gender,
-        email: values.email,
         phoneNumber: values.phoneNumber,
+        motherPhoneNumber: values.motherPhoneNumber || "",
+        email: values.email,
         category: values.category,
-        lastSchoolName: values.lastSchoolName,
-        fatherOccupation: values.fatherOccupation,
-        motherOccupation: values.motherOccupation,
-        annualIncome: values.annualIncome,
-        referedBy: values.referedBy,
+        lastSchoolName: values.lastSchoolName || "",
+        referedBy: values.referedBy || "",
       });
 
-      console.log(resp);
-
       form.reset();
-      setIsLoading(false);
+      setStatus("success");
     } catch (error) {
+      console.error(error);
+      setStatus("error");
+    } finally {
       setIsLoading(false);
-      form.reset();
     }
   }
 
   return (
-    <section className="container p-3 lg:p-10 ">
-      <Heading3 title="Registration Form" />
+    <section className="bg-[#F8F5FD] py-12 sm:py-16 lg:py-20">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-white border border-[#EFEBF7] p-6 sm:p-8 lg:p-10 shadow-[0_20px_60px_rgba(38,24,75,0.06)]">
+          <div className="mb-8">
+            <h1
+              className={`${poppins.className} text-2xl sm:text-3xl font-extrabold text-[#1E1633] tracking-tight`}
+            >
+              Online Registration Form
+            </h1>
+            <p className="mt-1.5 text-sm text-[#6B6480]">
+              Please fill in accurate student and parent details. Fields marked
+              with * are required.
+            </p>
+          </div>
 
-      <div className="max-w-4xl mx-auto pt-5 lg:pt-10 ">
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className=" grid grid-cols-1 lg:grid-cols-2 gap-5"
-          >
-            <FormField
-              control={form.control}
-              name="classes"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Class</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select class..." />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="1">Nursery</SelectItem>
-                      <SelectItem value="1">LKG</SelectItem>
-                      <SelectItem value="1">UKG</SelectItem>
-                      <SelectItem value="1">1</SelectItem>
-                      <SelectItem value="2">2</SelectItem>
-                      <SelectItem value="3">3</SelectItem>
-                      <SelectItem value="4">4</SelectItem>
-                      <SelectItem value="5">5</SelectItem>
-                      <SelectItem value="6">6</SelectItem>
-                      <SelectItem value="7">7</SelectItem>
-                      <SelectItem value="8">8</SelectItem>
-                      <SelectItem value="9">9</SelectItem>
-                      <SelectItem value="10">10</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                {/* 1. Class Applying For */}
+                <FormField
+                  control={form.control}
+                  name="classes"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Class Applying For{" "}
+                        <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className={inputClassName}>
+                            <SelectValue placeholder="Select Class" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {CLASS_OPTIONS.map((cls) => (
+                            <SelectItem key={cls} value={cls}>
+                              {cls}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Student&apos;s Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Student&apos;s Name..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="fatherName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Father&apos;s Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Father&apos;s Name..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="motherName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Mother&apos;s Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Mother&apos;s Name..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="gender"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Gender</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select Gender..." />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="male">Male</SelectItem>
-                      <SelectItem value="female">Female</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="dob"
-              render={({ field }) => (
-                <FormItem className="flex flex-col mt-2">
-                  <FormLabel>Date of birth</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
+                {/* 2. Student Full Name */}
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Student Full Name{" "}
+                        <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
                       <FormControl>
-                        <Button
-                          variant={"outline"}
-                          className={cn(
-                            "w-[240px] pl-3 text-left font-normal",
-                            !field.value && "text-muted-foreground"
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, "PPP")
-                          ) : (
-                            <span>Pick a date</span>
-                          )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
+                        <Input
+                          placeholder="Enter student's full name"
+                          className={inputClassName}
+                          {...field}
+                        />
                       </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={(date) =>
-                          date > new Date() || date < new Date("1900-01-01")
-                        }
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Email..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="phoneNumber"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Mobile Number</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Mobile Number..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="category"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Category</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select Category..." />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="general">Genral </SelectItem>
-                      <SelectItem value="reserved">reserved </SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="lastSchoolName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Last School Name</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Last School Name..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="motherOccupation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Mother&apos;s Occupation</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Mother&apos;s Occupation..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="fatherOccupation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Father&apos;s Occupation</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Father&apos;s Occupation..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-            <FormField
-              control={form.control}
-              name="annualIncome"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel> Income</FormLabel>
-                  <FormControl>
-                    <Input placeholder=" Income..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                {/* 3. Date of Birth */}
+                <FormField
+                  control={form.control}
+                  name="dob"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Date of Birth <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="date"
+                          max={new Date().toISOString().split("T")[0]}
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 4. Gender */}
+                <FormField
+                  control={form.control}
+                  name="gender"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Gender <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className={inputClassName}>
+                            <SelectValue placeholder="Select Gender" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="Male">Male</SelectItem>
+                          <SelectItem value="Female">Female</SelectItem>
+                          <SelectItem value="Other">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 5. Father's Name */}
+                <FormField
+                  control={form.control}
+                  name="fatherName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Father&apos;s Name{" "}
+                        <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Enter father's full name"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 6. Mother's Name */}
+                <FormField
+                  control={form.control}
+                  name="motherName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Mother&apos;s Name{" "}
+                        <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Enter mother's full name"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 7. Father's Mobile Number / WhatsApp */}
+                <FormField
+                  control={form.control}
+                  name="phoneNumber"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Father&apos;s Mobile Number / WhatsApp{" "}
+                        <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={10}
+                          placeholder="10-digit mobile number"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 8. Mother's Mobile Number */}
+                <FormField
+                  control={form.control}
+                  name="motherPhoneNumber"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Mother&apos;s Mobile Number
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={10}
+                          placeholder="10-digit mobile number"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 9. Email Address */}
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Email Address <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="parent@example.com"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 10. Category */}
+                <FormField
+                  control={form.control}
+                  name="category"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Category <span className="text-[#E8524A]">*</span>
+                      </FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger className={inputClassName}>
+                            <SelectValue placeholder="Select Category" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="General">General</SelectItem>
+                          <SelectItem value="OBC">OBC</SelectItem>
+                          <SelectItem value="SC">SC</SelectItem>
+                          <SelectItem value="ST">ST</SelectItem>
+                          <SelectItem value="EWS">EWS</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 11. Previous School Name (if applicable) */}
+                <FormField
+                  control={form.control}
+                  name="lastSchoolName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Previous School Name (if applicable)
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Leave blank for Play Group / Nursery"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* 12. Referred By (Optional) */}
+                <FormField
+                  control={form.control}
+                  name="referedBy"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-sm font-semibold text-[#26184B]">
+                        Referred By (Optional)
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="Parent / Alumni / Website"
+                          className={inputClassName}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              {/* Consent Checkbox */}
+              <FormField
+                control={form.control}
+                name="consent"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="rounded-xl border border-gray-200 bg-[#FAF9FC]/60 px-4 py-3.5">
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <FormControl>
+                          <input
+                            type="checkbox"
+                            checked={field.value}
+                            onChange={(e) => field.onChange(e.target.checked)}
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-[#34235C] accent-[#34235C] focus:ring-[#3B2565]"
+                          />
+                        </FormControl>
+                        <span className="text-xs sm:text-[13px] leading-relaxed text-[#463F5C]">
+                          I consent to Beershiva Public School, Chaukhutia
+                          collecting and using the information submitted in this
+                          form solely to process my admission enquiry and
+                          contact me regarding admissions.
+                        </span>
+                      </label>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {status === "success" && (
+                <p className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700 font-medium">
+                  Registration enquiry submitted successfully. We will contact
+                  you shortly.
+                </p>
               )}
-            />
-            <FormField
-              control={form.control}
-              name="referedBy"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Referred By</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Referred By..." {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+              {status === "error" && (
+                <p className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-[#C93636] font-medium">
+                  Something went wrong while submitting the form. Please try
+                  again.
+                </p>
               )}
-            />
-            <Button type="submit" disabled={isLoading}>
-              Submit
-            </Button>
-          </form>
-        </Form>
+
+              <div className="pt-1">
+                <Button
+                  type="submit"
+                  disabled={isLoading}
+                  className="rounded-full bg-[#34235C] hover:bg-[#251748] text-white font-bold text-xs uppercase tracking-wider px-8 py-3 h-auto shadow-md shadow-[#34235C]/20"
+                >
+                  {isLoading ? "Submitting..." : "Submit Registration"}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </div>
       </div>
     </section>
   );

@@ -1,14 +1,16 @@
 import React from "react";
 import Heading3 from "../heading3";
+import { poppins } from "@/utils/font";
 
 const Sessions = () => {
   return (
-    <section className="container p-5 lg:p-10">
-      <Heading3 title="Session 2024-2025" />
-      <div className="lg:p-10">
-        <p className="text-gray-600">
+    <section className="bg-[#F8F5FD] border-y border-[#ECE6FA] py-14 sm:py-16 lg:py-20">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Heading3 title="Session 2024-2025" />
+
+        <p className="text-[#5C5570] text-sm sm:text-[15px] leading-[1.75] text-center max-w-3xl mx-auto mt-5">
           At{" "}
-          <span className="text-[#3B2565] font-semibold">
+          <span className="text-[#26184B] font-bold">
             Beershiva School, Chaukhutiya
           </span>{" "}
           we stand for respect towards a learner. Our aim is to impart to our
@@ -19,51 +21,66 @@ const Sessions = () => {
           paragons of collaboration and teamwork, creativity and imagination.
         </p>
 
-        <div className="overflow-x-auto lg:max-w-4xl mx-auto">
-          <table className="w-full my-10 text-[#3B2565] border-collapse min-w-[800px]">
+        <div className="mt-10 overflow-x-auto rounded-2xl bg-white border border-[#EFEBF7] shadow-[0_14px_36px_rgba(38,24,75,0.06)]">
+          <table className="w-full text-sm sm:text-[15px] min-w-[700px] text-left">
             <thead>
-              <tr>
-                <th className="border-2 border-[#3B2565] py-3 px-5">Section</th>
-                <th className="border-2 border-[#3B2565] py-3 px-5">Classes</th>
-                <th className="border-2 border-[#3B2565] py-3 px-5">
+              <tr className="bg-gradient-to-r from-[#34235C] to-[#251748] text-white">
+                <th className={`${poppins.className} font-bold py-4 px-6 w-24`}>
+                  Section
+                </th>
+                <th className={`${poppins.className} font-bold py-4 px-6 w-72`}>
+                  Classes
+                </th>
+                <th className={`${poppins.className} font-bold py-4 px-6`}>
                   Subjects
                 </th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td className="border-2 border-[#3B2565] py-3 px-5">(A)</td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
+            <tbody className="divide-y divide-[#EFEBF7]">
+              <tr className="hover:bg-[#FAF9FC] transition-colors">
+                <td className="py-4 px-6">
+                  <span className="inline-flex items-center justify-center rounded-full bg-[#FDF0F0] text-[#C93636] font-bold text-xs px-3 py-1">
+                    (A)
+                  </span>
+                </td>
+                <td className={`${poppins.className} font-semibold text-[#26184B] py-4 px-6`}>
                   Primary (Subject taught in I to V)
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
+                <td className="text-[#5C5570] leading-relaxed py-4 px-6">
                   English, Hindi, Mathematics, General Science, Social Studies,
                   Sanskrit (V Std.), General Knowledge, Moral Science, Music,
-                  Painting & Computer.
+                  Painting &amp; Computer.
                 </td>
               </tr>
-              <tr>
-                <td className="border-2 border-[#3B2565] py-3 px-5">(B)</td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
+              <tr className="hover:bg-[#FAF9FC] transition-colors">
+                <td className="py-4 px-6">
+                  <span className="inline-flex items-center justify-center rounded-full bg-[#FDF0F0] text-[#C93636] font-bold text-xs px-3 py-1">
+                    (B)
+                  </span>
+                </td>
+                <td className={`${poppins.className} font-semibold text-[#26184B] py-4 px-6`}>
                   Middle (VI, VII, VIII)
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
+                <td className="text-[#5C5570] leading-relaxed py-4 px-6">
                   English, Hindi, Mathematics, General Science, Social Studies,
-                  Sanskrit, General Knowledge, Moral Science, Music, Painting &
+                  Sanskrit, General Knowledge, Moral Science, Music, Painting &amp;
                   Computer.
                 </td>
               </tr>
-              <tr>
-                <td className="border-2 border-[#3B2565] py-3 px-5">(C)</td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
-                  Secondary (IX & X)
+              <tr className="hover:bg-[#FAF9FC] transition-colors">
+                <td className="py-4 px-6">
+                  <span className="inline-flex items-center justify-center rounded-full bg-[#FDF0F0] text-[#C93636] font-bold text-xs px-3 py-1">
+                    (C)
+                  </span>
                 </td>
-                <td className="border-2 border-[#3B2565] py-3 px-5">
+                <td className={`${poppins.className} font-semibold text-[#26184B] py-4 px-6`}>
+                  Secondary (IX &amp; X)
+                </td>
+                <td className="text-[#5C5570] leading-relaxed py-4 px-6">
                   English, Hindi, Mathematics, General Science, Social Studies,
-                  Work Experience & Physical health Education, Art and Computer.
+                  Work Experience &amp; Physical health Education, Art and Computer.
                 </td>
               </tr>
-             
             </tbody>
           </table>
         </div>

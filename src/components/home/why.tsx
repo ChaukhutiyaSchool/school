@@ -1,114 +1,128 @@
 import React from "react";
-import Heading3 from "../heading3";
-import Image from "next/image";
+import { poppins } from "@/utils/font";
+import {
+  Activity,
+  Award,
+  BookOpenCheck,
+  MonitorPlay,
+  Presentation,
+  ShieldCheck,
+} from "lucide-react";
+
+const WHY_ITEMS = [
+  {
+    title: "Experienced Faculty",
+    description:
+      "Dedicated, well-qualified teachers who mentor every student with personal attention and care.",
+    cardClass: "bg-[#EDE7FA] border border-[#E5DDF7] text-[#26184B]",
+    descClass: "text-[#5B5470]",
+    iconBoxClass: "bg-white/90 text-[#34235C] shadow-sm",
+    icon: <Presentation className="w-5 h-5" />,
+  },
+  {
+    title: "Our Achievers",
+    description:
+      "Students who consistently excel in CBSE board examinations, academics, and co-curricular milestones.",
+    cardClass:
+      "bg-white border border-[#EFEBF7] text-[#26184B] shadow-[0_8px_28px_rgba(38,24,75,0.04)]",
+    descClass: "text-[#5B5470]",
+    iconBoxClass: "bg-[#F6F4FA] text-[#34235C]",
+    icon: <Award className="w-5 h-5" />,
+  },
+  {
+    title: "Safe Campus",
+    description:
+      "A secure, disciplined, and supportive campus environment designed for student well-being.",
+    cardClass: "bg-[#EDE7FA] border border-[#E5DDF7] text-[#26184B]",
+    descClass: "text-[#5B5470]",
+    iconBoxClass: "bg-white/90 text-[#34235C] shadow-sm",
+    icon: <ShieldCheck className="w-5 h-5" />,
+  },
+  {
+    title: "Modern Education",
+    description:
+      "Interactive classrooms, well-equipped science and computer labs, and activity-based learning.",
+    cardClass:
+      "bg-[#392667] border border-[#392667] text-white shadow-[0_12px_30px_rgba(38,24,75,0.16)]",
+    descClass: "text-white/85",
+    iconBoxClass: "bg-white/10 border border-white/10 text-white",
+    icon: <MonitorPlay className="w-5 h-5" />,
+  },
+  {
+    title: "Academic Excellence",
+    description:
+      "A structured CBSE curriculum that builds strong conceptual foundations and critical thinking.",
+    cardClass:
+      "bg-white border border-[#EFEBF7] text-[#26184B] shadow-[0_8px_28px_rgba(38,24,75,0.04)]",
+    descClass: "text-[#5B5470]",
+    iconBoxClass: "bg-[#F6F4FA] text-[#34235C]",
+    icon: <BookOpenCheck className="w-5 h-5" />,
+  },
+  {
+    title: "Sports & Co-Curriculars",
+    description:
+      "Encouraging physical fitness, teamwork, and sportsmanship through regular games and activities.",
+    cardClass:
+      "bg-[#392667] border border-[#392667] text-white shadow-[0_12px_30px_rgba(38,24,75,0.16)]",
+    descClass: "text-white/85",
+    iconBoxClass: "bg-white/10 border border-white/10 text-white",
+    icon: <Activity className="w-5 h-5" />,
+  },
+];
 
 const Why = () => {
   return (
-    <section className="p-5 lg:p-10 ">
-      <Heading3 title="Why Beershiva School" />
+    <section
+      aria-labelledby="why-school-heading"
+      className="bg-white py-14 sm:py-16 lg:py-20"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Header */}
+        <div className="text-center max-w-xl mx-auto">
+          <h2
+            id="why-school-heading"
+            className={`${poppins.className} text-3xl sm:text-4xl font-extrabold text-[#26184B] tracking-tight`}
+          >
+            Why Beershiva School
+          </h2>
+          <div
+            className="w-10 h-[3px] rounded-full bg-[#E8524A] mx-auto mt-2.5"
+            aria-hidden="true"
+          />
+          <p className="mt-3 text-xs sm:text-sm text-[#6E6784] leading-relaxed">
+            Discover what makes us the preferred choice for excellence in
+            education and holistic growth.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-10">
-        <div className="bg-[#DED4F2] rounded-md p-5 shadow-lg">
-          <div className="flex justify-between items-center">
-            <p className="text-[#3B2565] text-xl font-semibold decoration-[#3B2565] underline underline-offset-8">
-              Best Teachers
-            </p>
-            <Image
-              src={
-                "/assets/image/teacher-pointing-at-blackboard-svgrepo-com 1.png"
-              }
-              alt="best teacher logo"
-              width={40}
-              height={40}
-            />
-          </div>
-          <p className="my-3 text-[#3B2565]">
-            We have a strong expertise in diverse domains.We have a strong
-            expertise.
-          </p>
-        </div>
-        <div className=" rounded-md p-5 shadow-lg">
-          <div className="flex justify-between items-center">
-            <p className="text-[#3B2565] text-xl font-semibold decoration-[#3B2565] underline underline-offset-8">
-              Our Achivers
-            </p>
-            <Image
-              src={"/assets/image/success-svgrepo-com (1) 1.png"}
-              alt="best teacher logo"
-              width={40}
-              height={40}
-            />
-          </div>
-          <p className="my-3 text-[#3B2565]">
-            We provide a constant channel of talent for your requirements.
-          </p>
-        </div>
-        <div className="bg-[#DED4F2] rounded-md p-5 shadow-lg">
-          <div className="flex justify-between items-center">
-            <p className="text-[#3B2565] text-xl font-semibold decoration-[#3B2565] underline underline-offset-8">
-              Safe Campus
-            </p>
-            <Image
-              src={"/assets/image/monitoring-svgrepo-com 1.png"}
-              alt="best teacher logo"
-              width={40}
-              height={40}
-            />
-          </div>
-          <p className="my-3 text-[#3B2565]">
-            Our recruitment panel is highly experienced and efficient for
-            complete recruitment solutions.
-          </p>
-        </div>
-        <div className="bg-[#3B2565] rounded-md p-5 shadow-lg">
-          <div className="flex justify-between items-center">
-            <p className="text-white text-xl font-semibold decoration-white underline underline-offset-8">
-              Modern Education
-            </p>
-            <Image
-              src={"/assets/image/computer-tv-svgrepo-com 1.png"}
-              alt="best teacher logo"
-              width={40}
-              height={40}
-            />
-          </div>
-          <p className="my-3 text-white">
-            We have a strong expertise in diverse industrial domains.
-          </p>
-        </div>
-        <div className=" rounded-md p-5 shadow-lg">
-          <div className="flex justify-between items-center">
-            <p className="text-[#3B2565] text-xl font-semibold decoration-[#3B2565] underline underline-offset-8">
-              Academic Excellence
-            </p>
-            <Image
-              src={"/assets/image/student-reading-svgrepo-com 1.png"}
-              alt="best teacher logo"
-              width={40}
-              height={40}
-            />
-          </div>
-          <p className="my-3 text-[#3B2565]">
-            We provide a constant channel of talent for your business
-            requirements.
-          </p>
-        </div>
-        <div className="bg-[#3B2565] rounded-md p-5 shadow-lg">
-          <div className="flex justify-between items-center">
-            <p className="text-white text-xl font-semibold decoration-white underline underline-offset-8">
-              Good Sports Facilities
-            </p>
-            <Image
-              src={"/assets/image/=s.png"}
-              alt="best teacher logo"
-              width={40}
-              height={40}
-            />
-          </div>
-          <p className="my-3 text-white">
-            Enhancing school life at Beershiva with top-notch sports facilities
-            and exceptional recruitment solutions.
-          </p>
+        {/* 6-Card Grid */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {WHY_ITEMS.map((item) => (
+            <article
+              key={item.title}
+              className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[185px] ${item.cardClass}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <h3
+                  className={`${poppins.className} text-lg font-bold leading-snug`}
+                >
+                  {item.title}
+                </h3>
+                <div
+                  className={`w-10 h-10 rounded-lg shrink-0 flex items-center justify-center ${item.iconBoxClass}`}
+                  aria-hidden="true"
+                >
+                  {item.icon}
+                </div>
+              </div>
+
+              <p
+                className={`mt-4 text-xs sm:text-[13px] leading-relaxed ${item.descClass}`}
+              >
+                {item.description}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

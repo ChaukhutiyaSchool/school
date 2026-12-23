@@ -7,13 +7,16 @@ type Props = {
 
 const Heading3 = ({ title }: Props) => {
   return (
-    <div className="relative flex justify-center items-center">
-      <h1
-        className={`${poppins.className} font-bold text-2xl md:text-3xl  tracking-normal text-balance`}
+    <div className="flex flex-col items-center justify-center text-center">
+      <h2
+        className={`${poppins.className} font-extrabold text-3xl sm:text-4xl text-[#26184B] tracking-tight text-balance`}
       >
         {title}
-      </h1>
-      <div className="absolute -top-1 border-2 w-8 border-[#DB2F2F]"></div>
+      </h2>
+      <div
+        className="w-10 h-[3px] rounded-full bg-[#E8524A] mt-2.5"
+        aria-hidden="true"
+      />
     </div>
   );
 };

@@ -48,7 +48,7 @@ query MyQuery {
     <>
       <Banner
         title="Message"
-        description="Beersheba - Haldwani"
+        description="Beersheba - Chaukhutia"
         source="/assets/image/aboutImage.jpg"
       />
       <FounderMessage messages={response.messages[0].messages} />
