@@ -206,10 +206,10 @@ const Footer = () => {
                 <Mail className="w-4 h-4 text-[#E8524A]" />
               </span>
               <a
-                href="mailto:beershiva05school@gmail.com"
+                href="mailto:beershivaschool2010@gmail.com"
                 className="hover:text-[#C93636] transition-colors break-all"
               >
-                beershiva05school@gmail.com
+                beershivaschool2010@gmail.com
               </a>
             </li>
           </ul>

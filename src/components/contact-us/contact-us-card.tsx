@@ -43,7 +43,7 @@ const ContactUsCard = () => {
                     <Mail className="w-4 h-4 text-[#EB5757]" />
                   </div>
                   <p className="text-sm font-medium break-all">
-                    beershiva05school@gmail.com
+                    beershivaschool2010@gmail.com
                   </p>
                 </div>
                 <div className="flex items-start gap-4">

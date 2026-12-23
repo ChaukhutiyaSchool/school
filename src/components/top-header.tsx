@@ -11,11 +11,11 @@ const TopHeader = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <a
-            href="mailto:beershiva05school@gmail.com"
+            href="mailto:beershivaschool2010@gmail.com"
             className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
           >
             <Mail className="w-3.5 h-3.5 text-[#EB5757] shrink-0" aria-hidden="true" />
-            <span>beershiva05school@gmail.com</span>
+            <span>beershivaschool2010@gmail.com</span>
           </a>
           <a
             href="tel:+918126967199"

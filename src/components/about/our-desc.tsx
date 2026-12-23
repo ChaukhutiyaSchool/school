@@ -47,7 +47,7 @@ const OurDesc = () => {
                 <td className={`${poppins.className} font-semibold text-[#26184B] py-4 px-6`}>
                   Affiliation No:
                 </td>
-                <td className="text-[#5C5570] py-4 px-6">3530131</td>
+                <td className="text-[#5C5570] py-4 px-6">3530584</td>
               </tr>
               <tr className="hover:bg-[#FAF9FC] transition-colors">
                 <td className={`${poppins.className} font-semibold text-[#26184B] py-4 px-6`}>
